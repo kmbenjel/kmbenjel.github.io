@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f4ef">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1117">
+  <title>فهرس منشورات خالد بنجلون حول عزيز الكبيطي</title>
+  <meta name="description" content="فهرس سريع قابل للبحث لكل منشورات خالد بنجلون عن عزيز الكبيطي (كذّاب فاس): فيديوهات، صور ووثائق، ومنشورات كتابية، مع بحث في نصوص الصور وتفريغ صوت الفيديو.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=Tajawal:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Apply the saved theme before first paint (no flash).
+    try { const t = localStorage.getItem('kp-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (_) {}
+  </script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#feed">انتقل إلى المنشورات</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div class="brand">
+        <h1 class="brand-title">فهرس منشورات <span id="profile-name">خالد بنجلون</span></h1>
+        <p class="brand-sub">كل ما نُشر حول <strong id="profile-subject">عزيز الكبيطي (كذّاب فاس)</strong> — في مكان واحد، بحثٌ فوري.</p>
+      </div>
+      <div class="header-actions">
+        <a id="profile-link" class="ghost-btn" href="https://www.facebook.com/kmbenjel" target="_blank" rel="noopener">الصفحة على فيسبوك ↗</a>
+        <button id="theme-toggle" class="ghost-btn icon-btn" type="button" aria-label="تبديل الوضع النهاري/الليلي" title="تبديل الوضع النهاري/الليلي">
+          <span aria-hidden="true" class="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+    <p class="wrap stats-line" id="stats-line" aria-live="polite"></p>
+  </header>
+
+  <div class="toolbar" id="toolbar">
+    <div class="wrap">
+      <div class="search-row">
+        <label class="search-box">
+          <span class="visually-hidden">ابحث في المنشورات</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="search-icon"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" dir="auto" autocomplete="off" spellcheck="false" enterkeyhint="search"
+                 placeholder="ابحث في العناوين والنصوص ونصوص الصور وصوت الفيديو والتواريخ…  (اضغط /)">
+          <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+        </label>
+        <label class="sort-box">
+          <span class="visually-hidden">الترتيب</span>
+          <select id="sort">
+            <option value="newest">الأحدث أولاً</option>
+            <option value="oldest">الأقدم أولاً</option>
+            <option value="relevance">الأعلى صلة</option>
+            <option value="media">حسب نوع الوسائط</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="filters">
+        <div class="chip-row" role="group" aria-label="نوع المنشور" id="f-type"></div>
+        <div class="chip-row" role="group" aria-label="طريقة الاكتشاف" id="f-match"></div>
+        <div class="chip-row" role="group" aria-label="المحاور الموضوعية" id="f-topic"></div>
+      </div>
+
+      <div class="result-bar">
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+        <button id="reset" class="link-btn" type="button" hidden>مسح البحث والتصفية ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div id="status" class="status" role="status">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      <p class="status-text">جارٍ تحميل الفهرس…</p>
+    </div>
+    <section id="feed" class="feed" aria-label="المنشورات" tabindex="-1"></section>
+    <div id="empty" class="empty" hidden>
+      <p>لا توجد منشورات مطابقة.</p>
+      <button class="primary-btn" type="button" data-action="reset">مسح البحث والتصفية</button>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>فهرس مستقل لمنشورات <a id="footer-profile" href="https://www.facebook.com/kmbenjel" target="_blank" rel="noopener">خالد بنجلون</a>. للمزيد من البحث الموثّق: <a href="https://kobaiti.me/" target="_blank" rel="noopener">kobaiti.me</a></p>
+    <p class="muted" id="generated-at"></p>
+  </footer>
+
+  <a href="#toolbar" class="to-top" id="to-top" aria-label="العودة إلى البحث" hidden>↑</a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Native modal lightbox: closedby="any" = Esc + click-outside; no role/aria-modal/focus-trap (native). -->
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lb-title">
+    <div class="lb-head">
+      <h2 id="lb-title" class="lb-title">عارض الصور</h2>
+      <span id="lb-counter" class="lb-counter" dir="ltr"></span>
+      <div class="lb-tools">
+        <button type="button" class="lb-btn" id="lb-zoom-out" aria-label="تصغير">−</button>
+        <button type="button" class="lb-btn lb-zoom-label" id="lb-zoom" aria-label="تكبير/ملاءمة">ملاءمة</button>
+        <button type="button" class="lb-btn" id="lb-zoom-in" aria-label="تكبير">+</button>
+        <a class="lb-btn" id="lb-open" href="#" target="_blank" rel="noopener" aria-label="فتح الصورة في فيسبوك">↗</a>
+        <form method="dialog"><button class="lb-btn lb-close" value="close" autofocus aria-label="إغلاق">✕</button></form>
+      </div>
+    </div>
+    <div class="lb-stage" id="lb-stage">
+      <img id="lb-img" alt="" decoding="async">
+    </div>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="الصورة السابقة">›</button>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="الصورة التالية">‹</button>
+    <details class="lb-ocr" id="lb-ocr" hidden>
+      <summary>النص المقروء من الصورة</summary>
+      <p id="lb-ocr-text" dir="auto"></p>
+    </details>
+  </dialog>
+</body>
+</html>
