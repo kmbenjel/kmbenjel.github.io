@@ -4,9 +4,7 @@
   "description": "Static GitHub Pages sites",
   "private": true,
   "scripts": {
-    "lint:abufhr": "html-validate abufhr/index.html",
-    "lint:villa": "html-validate villa/index.html villa/print-qr.html",
-    "lint": "npm run lint:abufhr && npm run lint:villa",
+    "lint": "html-validate index.html abufhr/index.html atraf/index.html chabaka/index.html exercism/index.html hmittou/index.html login/index.html nwd/index.html techdoc/index.html villa/index.html villa/print-qr.html",
     "test": "npm run lint",
     "build": "npm run lint"
   },
